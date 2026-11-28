@@ -1,6 +1,6 @@
 # Data Validation & Quality Assurance Guide (`verification/`)
 
-This directory contains the independent Quality Assurance (QA) audit, spreadsheet cross-checks, and standalone Python verification script used to validate our NYC 311 Service Request analytics pipeline against the raw exported dataset (`nyc311_brooklyn_2026-07_2.csv`).
+This directory contains the independent Quality Assurance (QA) audit, spreadsheet cross-checks, and standalone Python verification script used to validate our NYC 311 Service Request analytics pipeline against the raw exported dataset (`nyc311_brooklyn_2026-07.csv`).
 
 ---
 
@@ -48,7 +48,7 @@ The verification script (`verify_records.py`) acts as an independent ground-trut
 ## 3. How to Run the Verification Script
 
 1. **Execute from the project root:**
-   *(Ensure `data/nyc311_brooklyn_2026-07_2.csv` is in place, or update the file path at the bottom of `verify_records.py`.)*
+   *(Ensure `data/nyc311_brooklyn_2026-07.csv` is in place, or update the file path at the bottom of `verify_records.py`.)*
    ```bash
    python verification/verify_records.py
    ```
