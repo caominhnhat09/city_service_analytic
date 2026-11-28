@@ -77,9 +77,15 @@ python analytics/visualizations.py
 
 Full guide: [`analytics/README.md`](analytics/README.md)
 
+## Verification & Documentation
 
+The verification contains the independent Quality Assurance (QA) audit, spreadsheet cross-checks, and standalone Python verification script used to validate our NYC 311 Service Request analytics pipeline against the raw exported dataset
 
-
+   *(Ensure `data/nyc311_brooklyn_2026-07.csv` is in place, or update the file path at the bottom of `verify_records.py`.)*
+   ```bash
+   python verification/verify_records.py
+   ```
+Full guide: [`verification/README.md`](verification/README.md)
 
 ## Team rules
 
