@@ -47,18 +47,13 @@ The verification script (`verify_records.py`) acts as an independent ground-trut
 
 ## 3. How to Run the Verification Script
 
-1. **Prerequisites:** Python `3.11+` and `NumPy`:
-   ```bash
-   pip install numpy
-   ```
-
-2. **Execute from the project root:**
+1. **Execute from the project root:**
    *(Ensure `data/nyc311_brooklyn_2026-07_2.csv` is in place, or update the file path at the bottom of `verify_records.py`.)*
    ```bash
    python verification/verify_records.py
    ```
 
-3. **Expected Console Output:**
+2. **Expected Console Output:**
    * **Section 1 (`10 MANUALLY VERIFIED RECORDS`):** Prints the parsed dictionary and computed `closure_hours` for all 10 audit `unique_key` IDs so you can verify `0` discrepancy against Section 3 of `VALIDATION.md`.
    * **Section 2 (`CROSS-CHECK 1: VOLUME & STATUS`):** Prints total rows (`104,867`), duplicate ID count (`0`), negative/zero closure counts (`11` / `2,941`), and exact counts per status category.
    * **Section 3 (`CROSS-CHECK 2A & 2B`):** Prints total volume, valid closure sample size (`valid_n`), mean closure hours, and median closure hours for the top 5 responding agencies (`NYPD`, `HPD`, `DSNY`, `DEP`, `DPR`) and top 5 complaint types (`Illegal Parking`, `Noise - Residential`, `Noise - Street/Sidewalk`, `Blocked Driveway`, `UNSANITARY CONDITION`).
