@@ -108,4 +108,4 @@ def run_verification(csv_path: str):
 
 
 if __name__ == "__main__":
-    run_verification("data/nyc311_brooklyn_2026-07.csv")
+    run_verification("portal_data_setup/data/nyc311_brooklyn_2026-07.csv")
