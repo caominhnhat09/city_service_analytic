@@ -9,7 +9,7 @@ from datetime import datetime
 from collections import Counter
 import numpy as np
 
-ISO_FMT = "%Y-%m-%dT%H:%M:%S.%f"
+DATETIME_FMT = ("%Y-%m-%dT%H:%M:%S.%f", "%m/%d/%Y %I:%M:%S %p")
 
 TARGET_KEYS = {
     "69540946", "69549287", "69539413", "69540905", "69541497",
@@ -20,10 +20,12 @@ TARGET_KEYS = {
 def parse_iso(ts_str: str):
     if not ts_str or not ts_str.strip():
         return None
-    try:
-        return datetime.strptime(ts_str.strip(), ISO_FMT)
-    except ValueError:
-        return None
+    for fmt in DATETIME_FMT:
+        try:
+            return datetime.strptime(ts_str.strip(), fmt)
+        except ValueError:
+            continue
+    return None
 
 
 def run_verification(csv_path: str):
@@ -44,21 +46,21 @@ def run_verification(csv_path: str):
         reader = csv.DictReader(f)
         for row in reader:
             total_rows += 1
-            ukey = row["unique_key"].strip()
+            ukey = (row.get("unique_key") or row.get("Unique Key")).strip()
             if ukey in seen_keys:
                 duplicate_keys += 1
             seen_keys.add(ukey)
 
-            status = (row.get("status") or "").strip() or "Missing"
-            agency = (row.get("agency") or "").strip()
-            ctype = (row.get("complaint_type") or "").strip()
+            status = (row.get("status") or row.get("Status") or "").strip() or "Missing"
+            agency = (row.get("agency") or row.get("Agency") or "").strip()
+            ctype = (row.get("complaint_type") or row.get("Problem (formerly Complaint Type)") or "").strip()
 
             status_counts[status] += 1
             agency_counts[agency] += 1
             complaint_counts[ctype] += 1
 
-            c_dt = parse_iso(row.get("created_date", ""))
-            cl_dt = parse_iso(row.get("closed_date", ""))
+            c_dt = parse_iso(row.get("created_date", "") or row.get("Created Date", ""))
+            cl_dt = parse_iso(row.get("closed_date", "") or row.get("Closed Date", ""))
 
             hrs = None
             if c_dt and cl_dt:
@@ -78,8 +80,8 @@ def run_verification(csv_path: str):
                     "agency": agency,
                     "complaint_type": ctype,
                     "status": status,
-                    "created_date": row.get("created_date", ""),
-                    "closed_date": row.get("closed_date", ""),
+                    "created_date": row.get("created_date", "") or row.get("Created Date", ""),
+                    "closed_date": row.get("closed_date", "") or row.get("Closed Date", ""),
                     "closure_hours": round(hrs, 4) if hrs is not None else None,
                 }
 
