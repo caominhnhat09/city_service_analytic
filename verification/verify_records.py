@@ -9,7 +9,7 @@ from datetime import datetime
 from collections import Counter
 import numpy as np
 
-DATETIME_FMT = ("%Y-%m-%dT%H:%M:%S.%f", "%m/%d/%Y %I:%M:%S %p")
+DATETIME_FMT = ("%Y-%m-%dT%H:%M:%S.%f", "%m/%d/%Y %I:%M:%S %p", "%Y-%m-%dT%H:%M:%S")
 
 TARGET_KEYS = {
     "69540946", "69549287", "69539413", "69540905", "69541497",
