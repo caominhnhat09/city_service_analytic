@@ -68,6 +68,18 @@ def canonical_column(name: str) -> str:
     return _ALIAS_LOOKUP.get(norm, norm)
 
 
+
+
+
+
+
+
+
+
+
+
+
+
 class ServiceRequest:
     """OOP representation of a single NYC 311 service request record."""
     def __init__(self, row: Dict[str, Optional[str]]):
@@ -116,6 +128,17 @@ class ServiceRequest:
             except ValueError:
                 continue
         return None
+
+
+
+
+
+
+
+
+
+
+
 
 
 class RequestIndex:
@@ -277,47 +300,19 @@ def build_arg_parser() -> argparse.ArgumentParser:
     p.add_argument('--status', help="Filter by raw status value, e.g. Closed")
     p.add_argument('--list', choices=['agency', 'problem-type', 'status'],
                    help="Print available values for a column and exit")
-    p.add_argument('--interactive', action='store_true',
-                   help="Choose a filter from a menu instead of using flags")
     return p
 
 
-def interactive_filter(index: RequestIndex) -> Dict[str, str]:
-    """Menu-driven fallback for choosing a single filter."""
-    # lstrip BOM: PowerShell prepends one when piping input
-    wants_filter = input("\nDo you want to apply a filter? (y/n): ").lstrip('﻿').strip().lower()
-    if wants_filter != 'y':
-        return {}
 
-    attr_map = {
-        '1': ('complaint_type', 'problem_type', 'Problem / Complaint Type'),
-        '2': ('agency', 'agency', 'Agency'),
-        '3': ('status', 'status', 'Status'),
-    }
-    print("\nSelect a column to filter by:")
-    print("1. problem (complaint_type)")
-    print("2. agency")
-    print("3. status")
-    col_choice = input("Enter choice (1-3): ").strip()
-    if col_choice not in attr_map:
-        print("Invalid column choice. Proceeding without filters.")
-        return {}
 
-    attr_name, key, display_name = attr_map[col_choice]
-    values = index.unique_values(attr_name)
-    print(f"\nAvailable {display_name}s:")
-    for i, val in enumerate(values, 1):
-        print(f"{i}. {val}")
 
-    try:
-        val_idx = int(input(f"Enter choice (1-{len(values)}): ").strip()) - 1
-    except ValueError:
-        print("Invalid input format. Proceeding without filters.")
-        return {}
-    if not 0 <= val_idx < len(values):
-        print("Invalid selection. Proceeding without filters.")
-        return {}
-    return {key: values[val_idx]}
+
+
+
+
+
+
+
 
 
 def main():
@@ -326,11 +321,12 @@ def main():
     print(f"Loading data from {args.input}...")
     index = RequestIndex(args.input)
     try:
+        # Load the CSV file and index the records, logging any quality issues
         index.load_and_index()
     except FileNotFoundError:
         print(f"Error: Could not find the file at {args.input}.")
         sys.exit(1)
-
+    # List unique values for a specified column
     list_attrs = {'agency': 'agency', 'problem-type': 'complaint_type', 'status': 'status'}
     if args.list:
         for val in index.unique_values(list_attrs[args.list]):
@@ -339,8 +335,6 @@ def main():
 
     filters = {k: v for k, v in
                {'agency': args.agency, 'problem_type': args.problem_type, 'status': args.status}.items() if v}
-    if args.interactive:
-        filters = interactive_filter(index)
 
     if filters:
         selected = index.filter_records(**filters)
