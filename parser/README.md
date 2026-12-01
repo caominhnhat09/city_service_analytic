@@ -6,11 +6,11 @@ clean CSV for the analytics part to use.
 
 ## Contents
 
-| File                      | What it is              |
-|:--------------------------|:------------------------|
+| File                        | What it is              |
+|:----------------------------|:------------------------|
 | `script/parser_indexing.py` | The parser script       |
-| `data/cleaned_data*.csv`  | Clean data export       |
-| `data/quality_report.txt` | Status + quality report |
+| `data/cleaned_data*.csv`    | Clean data export       |
+| `data/quality_report.txt`   | Status + quality report |
 
 > Files in `data/` are overwritten every time the parser runs.
 
@@ -71,12 +71,6 @@ python parser/script/parser_indexing.py --status "In Progress"
 ```
 
 Put values containing spaces in quotes. If a filter matches nothing, the parser warns you; use `--list` to check spelling.
-
-**Choose a filter from a menu instead of flags:**
-
-```
-python parser/script/parser_indexing.py --interactive
-```
 
 **Use a different input file:**
 
