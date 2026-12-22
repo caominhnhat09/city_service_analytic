@@ -21,7 +21,7 @@ HEADER_ALIASES = {
     "borough": {"borough"},
 }
 
-# Only used to locate the date window; full timestamp parsing belongs to the parser.
+
 CREATED_DATE_FORMATS = ("%Y-%m-%dT%H:%M:%S.%f", "%Y-%m-%dT%H:%M:%S", "%m/%d/%Y %I:%M:%S %p")
 
 
@@ -57,7 +57,7 @@ def sha256_of(path: Path) -> str:
         while True: 
             block = handle.read(1024 * 1024)
             if block == b"":
-                break
+                break 
             digest.update(block)
     return digest.hexdigest()
 
