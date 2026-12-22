@@ -18,9 +18,12 @@ reproducible dataset and the environment for team to build on.
 ## Workflow
 
 ```
-Run `scripts/build_export_url.py`        # or follow docs/PORTAL_FILTER_STEPS.md
+python portal_data_setup/scripts/build_export_url.py        # or follow docs/PORTAL_FILTER_STEPS.md
 # download the CSV into data/ and add the screenshot or filter description to provenance/
-Run `scripts/verify_dataset.py`
+# if running this program in the future and exporting, downloading CSV; the raw data can be different. Follow the rules in the section below.
+
+
+python portal_data_setup/scripts/verify_dataset.py
 # copy the measured values into DATA_SOURCE.md
 ```
 
@@ -28,4 +31,4 @@ Run `scripts/verify_dataset.py`
 ## Rules the team must follow
 
 - Never invent, edit by hand, or replace data silently
-- Any change to the slice means: update the config, re-export, re-verify, update `DATA_SOURCE.md`.
+- Any change to the slice (including exporting data in different times) means: update the config if necessary, re-export, re-verify, update `DATA_SOURCE.md` and tell team members to adjust their works if necessary.

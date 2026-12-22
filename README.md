@@ -41,10 +41,10 @@ The team uses one fixed slice of the NYC 311 dataset so that everyone analyzes e
 
 To confirm you have the same file as the team, run `python portal_data_setup/scripts/verify_dataset.py` and compare the SHA-256 with `DATA_SOURCE.md`.
 
-Never invent, edit by hand, or replace data silently. If the slice has to be changed, update the configuration, update `portal_data_setup/PORTAL_FILTER_STEPS.md`, re-export, re-verify and update `portal_data_setup/DATA_SOURCE.md`.
+Never invent, edit by hand, or replace data silently. If the slice has to be changed (including exporting data in different times), update the configuration if necessary, update `portal_data_setup/PORTAL_FILTER_STEPS.md`, re-export, re-verify, update `portal_data_setup/DATA_SOURCE.md` and tell team members to adjust their works if necessary.
 
 
-
+Full guide: [`portal_data_setup/README.md`](portal_data_setup/README.md)
 
 
 ## Parser / indexing
@@ -90,5 +90,4 @@ Full guide: [`verification/README.md`](verification/README.md)
 ## Team rules
 
 - Never edit the raw CSV by hand.
-- Keep paths and filters in configuration files, not hard-coded in the code.
 - Analysis code must not use the network.
