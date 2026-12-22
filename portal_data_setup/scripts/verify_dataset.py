@@ -158,7 +158,7 @@ def main():
     print(f"Rows outside borough filter:  {manifest['rows_outside_borough']}")
     if manifest["rows_with_unreadable_created_date"]:
         print(f"Rows with unreadable Created Date (not date-checked): "
-              f"{manifest['rows_with_unreadable_created_date']}  <-- pass to the validation")
+              f"{manifest['rows_with_unreadable_created_date']}")
 
     problems = manifest["rows_outside_created_window"] or manifest["rows_outside_borough"]
     if problems:
