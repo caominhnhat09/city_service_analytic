@@ -6,6 +6,7 @@ REQUIRED_PACKAGES = ("numpy", "matplotlib")
 
 
 def check_python() -> bool:
+    """check if Python version >= 3.11"""
     ok = sys.version_info >= MIN_PYTHON
     found = ".".join(map(str, sys.version_info[:3]))
     needed = ".".join(map(str, MIN_PYTHON))
@@ -14,6 +15,7 @@ def check_python() -> bool:
 
 
 def check_package(name: str) -> bool:
+    """check if the environment has Numpy and Matplotlib libraries."""
     try:
         module = importlib.import_module(name)
     except ImportError:

@@ -3,6 +3,8 @@
 Goal: create the team CSV from NYC Open Data using documented filters, so anyone can reproduce it.
 The values below come from `config/dataset_config.json`.
 
+Recommendation: connecting to an American VPN to access to the Web portal and Socrata API if necessary.
+
 ## Option A: portal user interface
 
 1. Open the dataset page (link in `DATA_SOURCE.md`, section 1).

@@ -23,9 +23,10 @@ HEADER_ALIASES = {
 
 
 CREATED_DATE_FORMATS = ("%Y-%m-%dT%H:%M:%S.%f", "%Y-%m-%dT%H:%M:%S", "%m/%d/%Y %I:%M:%S %p")
-
+"""Parseable date format including api's format, api's format without miliseconds, web's format, respectively."""
 
 def normalize_header(name: str) -> str:
+    """Return a normalized header for column location."""
     return re.sub(r"[^a-z0-9]+", "_", name.strip().lower()).strip("_")
 
 
@@ -52,6 +53,7 @@ def parse_created(text: str) -> datetime | None:
 
 
 def sha256_of(path: Path) -> str:
+    """Return sha-256 code as an identity of raw CSV file."""
     digest = hashlib.sha256()
     with path.open("rb") as handle:
         while True: 
@@ -63,6 +65,7 @@ def sha256_of(path: Path) -> str:
 
 
 def check_slice(csv_path: Path, config: dict) -> dict:
+    """check rows, columns, parseable date, data outside filters, created date range."""
     filters = config["filters"]
     window_start = datetime.fromisoformat(filters["created_date_start_inclusive"])
     window_end = datetime.fromisoformat(filters["created_date_end_exclusive"])
@@ -134,6 +137,7 @@ def main():
 
     manifest = {
         "verified_at": datetime.now().isoformat(timespec="seconds"),
+        "exported_at": config["exported_at"],
         "csv_file": csv_path.name,
         "csv_size_bytes": csv_path.stat().st_size,
         "csv_sha256": sha256_of(csv_path),
@@ -149,6 +153,7 @@ def main():
     }
     MANIFEST_PATH.parent.mkdir(parents=True, exist_ok=True)
     MANIFEST_PATH.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    """write dataset manifest in provenance/ as an evidence of raw CSV."""
 
     print(f"File:                         {csv_path.name}")
     print(f"SHA-256:                      {manifest['csv_sha256']}")

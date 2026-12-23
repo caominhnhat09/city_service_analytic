@@ -8,6 +8,7 @@ CONFIG_PATH = ROOT / "config" / "dataset_config.json"
 
 
 def build_where_clause(filters: dict) -> str:
+    """build SoQL filter statements."""
     start = filters["created_date_start_inclusive"]
     end = filters["created_date_end_exclusive"]
     clauses = [f"created_date >= '{start}'", f"created_date < '{end}'"]
@@ -18,6 +19,7 @@ def build_where_clause(filters: dict) -> str:
 
 
 def build_url(config: dict) -> str:
+    """build exporting url."""
     where = build_where_clause(config["filters"])
     query = (
         f"$where={quote(where, safe='')}"

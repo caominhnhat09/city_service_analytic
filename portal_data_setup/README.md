@@ -18,6 +18,9 @@ reproducible dataset and the environment for team to build on.
 ## Workflow
 
 ```
+# suggest connecting to an American VPN to access to the Web portal and Socrata API if necessary
+
+
 python portal_data_setup/scripts/build_export_url.py        # or follow docs/PORTAL_FILTER_STEPS.md
 # download the CSV into data/ and add the screenshot or filter description to provenance/
 # if running this program in the future and exporting, downloading CSV; the raw data can be different. Follow the rules in the section below.
